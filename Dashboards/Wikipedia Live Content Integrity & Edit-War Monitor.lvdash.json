@@ -1,0 +1,435 @@
+{
+  "datasets": [
+    {
+      "name": "6ca0c759",
+      "displayName": "ai_moderated_edits",
+      "config": {
+        "version": "1.1",
+        "source": "wikimedia.gold.ai_moderated_edits",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "3384fafe",
+      "displayName": "edit_war_alerts",
+      "config": {
+        "version": "1.1",
+        "source": "wikimedia.gold.edit_war_alerts",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "40ac4023",
+      "displayName": "Home",
+      "layout": [
+        {
+          "widget": {
+            "name": "b36f18c3",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "# <span style=\"text-align:center;display:block\"><span style=\"color: #FFFFFF;font-size: 18px;font-weight: 700;\">Wikipedia Live Content Integrity & Edit-War Monitor</span></span>"
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "vandalism-risk",
+            "queries": [
+              {
+                "name": "dashboards/01f1ee2b220114749e55991fcf40c7b4/datasets/01f1ee2b363718c592409f6ade0c4de8_vandalism_risk",
+                "query": {
+                  "datasetName": "6ca0c759",
+                  "fields": [
+                    {
+                      "name": "vandalism_risk",
+                      "expression": "`vandalism_risk`"
+                    },
+                    {
+                      "name": "vandalism_risk_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Vandalism Risk",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "vandalism_risk",
+                    "queryName": "dashboards/01f1ee2b220114749e55991fcf40c7b4/datasets/01f1ee2b363718c592409f6ade0c4de8_vandalism_risk"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 4,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "total-active-edit-war",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3384fafe",
+                  "fields": [
+                    {
+                      "name": "count(is_edit_war)",
+                      "expression": "COUNT(`is_edit_war`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`is_edit_war` IN (TRUE)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\">Active Edit-War</span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "count(is_edit_war)",
+                  "style": {
+                    "rules": [
+                      {
+                        "condition": {
+                          "operand": {
+                            "type": "data-value",
+                            "value": "0"
+                          },
+                          "operator": ">"
+                        },
+                        "foreground": "#00A972"
+                      }
+                    ]
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 1,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "c0afd03c",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3384fafe",
+                  "fields": [
+                    {
+                      "name": "countdistinct(is_mass_deletion)",
+                      "expression": "COUNT(DISTINCT `is_mass_deletion`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`is_mass_deletion` IS NULL OR `is_mass_deletion` NOT IN (FALSE)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\">Mass - Deletion</span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "countdistinct(is_mass_deletion)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 1,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "b171edad",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "6ca0c759",
+                  "fields": [
+                    {
+                      "name": "count(vandalism_risk)",
+                      "expression": "COUNT(`vandalism_risk`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`vandalism_risk` IN ('HIGH')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\">High Risk AI Flag</span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "count(vandalism_risk)",
+                  "style": {
+                    "rules": [
+                      {
+                        "condition": {
+                          "operand": {
+                            "type": "data-value",
+                            "value": "0"
+                          },
+                          "operator": ">"
+                        },
+                        "foreground": {
+                          "themeColorType": "visualizationColors",
+                          "position": 4
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 10,
+            "y": 1,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "6ea457d9",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3384fafe",
+                  "fields": [
+                    {
+                      "name": "sum(human_edit_count)",
+                      "expression": "SUM(`human_edit_count`)"
+                    },
+                    {
+                      "name": "title",
+                      "expression": "`title`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 3
+                  }
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(human_edit_count)",
+                  "displayName": "Number of Human Editors",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "title",
+                  "displayName": "Edit Title",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "distribution-of-edit-intent",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "6ca0c759",
+                  "fields": [
+                    {
+                      "name": "count(edit_intent)",
+                      "expression": "COUNT(`edit_intent`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\">Distribution of Edit Intent</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 9
+                  }
+                ]
+              },
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "count(edit_intent)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "hideTitle": true
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 4,
+            "width": 4,
+            "height": 4
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
