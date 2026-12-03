@@ -54,10 +54,11 @@
             "spec": {
               "widgetType": "text",
               "version": 1,
+              "verticalAlign": "center",
               "encodings": {
                 "text": {
                   "lines": [
-                    "# <span style=\"text-align:center;display:block\"><span style=\"color: #FFFFFF;font-size: 18px;font-weight: 700;\">Wikipedia Live Content Integrity & Edit-War Monitor</span></span>"
+                    "# <span style=\"text-align:center;display:block\"><span style=\"font-size: 24px;font-family: JetBrains Mono;\">🛡️</span><span style=\"color: #FFFFFF;font-size: 24px;font-family: JetBrains Mono;\">Wikipedia Live Content Integrity & Edit-War Monitor</span></span>"
                   ],
                   "fields": []
                 }
@@ -68,7 +69,7 @@
             "x": 0,
             "y": 0,
             "width": 12,
-            "height": 1
+            "height": 2
           }
         },
         {
@@ -115,7 +116,7 @@
           },
           "position": {
             "x": 0,
-            "y": 1,
+            "y": 2,
             "width": 4,
             "height": 1
           }
@@ -179,7 +180,7 @@
           },
           "position": {
             "x": 6,
-            "y": 1,
+            "y": 2,
             "width": 2,
             "height": 2
           }
@@ -229,7 +230,7 @@
           },
           "position": {
             "x": 8,
-            "y": 1,
+            "y": 2,
             "width": 2,
             "height": 2
           }
@@ -296,7 +297,7 @@
           },
           "position": {
             "x": 10,
-            "y": 1,
+            "y": 2,
             "width": 2,
             "height": 2
           }
